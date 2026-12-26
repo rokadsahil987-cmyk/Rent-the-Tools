@@ -1,0 +1,805 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volt &amp; Hammer — Tool Rental Counter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="257788e997fbe8d0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#002555',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B3B6F',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#3B4D70',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E3EAF8',
+        'light-on-secondary-container': '#102344',
+        'light-tertiary': '#28467B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D8E2FF',
+        'light-on-tertiary-container': '#001A41',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FE',
+        'light-on-background': '#0B1B36',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E4E8F2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F7FC',
+        'light-surface-container': '#EDF1FA',
+        'light-surface-container-high': '#E3E8F5',
+        'light-surface-container-highest': '#D8E0F0',
+        'light-on-surface': '#0B1B36',
+        'light-surface-variant': '#E3E8F5',
+        'light-on-surface-variant': '#334361',
+        'light-outline': '#5D6F91',
+        'light-outline-variant': '#BAC5DC',
+        'light-inverse-surface': '#0B1B36',
+        'light-inverse-on-surface': '#F5F7FC',
+        'light-inverse-primary': '#ACC7FF',
+        'dark-primary': '#ACC7FF',
+        'dark-on-primary': '#0A2F63',
+        'dark-primary-container': '#1B3B6F',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#BCC6E1',
+        'dark-on-secondary': '#263045',
+        'dark-secondary-container': '#3D475D',
+        'dark-on-secondary-container': '#E3E8F5',
+        'dark-tertiary': '#8FABE6',
+        'dark-on-tertiary': '#001A41',
+        'dark-tertiary-container': '#28467B',
+        'dark-on-tertiary-container': '#D8E2FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E131F',
+        'dark-on-background': '#E6EBF5',
+        'dark-surface': '#121826',
+        'dark-surface-dim': '#0E131F',
+        'dark-surface-bright': '#263045',
+        'dark-surface-container-lowest': '#0A0E17',
+        'dark-surface-container-low': '#161D2E',
+        'dark-surface-container': '#1D263B',
+        'dark-surface-container-high': '#25304A',
+        'dark-surface-container-highest': '#2F3D5C',
+        'dark-on-surface': '#E6EBF5',
+        'dark-surface-variant': '#334361',
+        'dark-on-surface-variant': '#BAC5DC',
+        'dark-outline': '#8A9AB8',
+        'dark-outline-variant': '#3B4D70',
+        'dark-inverse-surface': '#E6EBF5',
+        'dark-inverse-on-surface': '#121826',
+        'dark-inverse-primary': '#002555',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'note': ['"Lora"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'note-serif': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Counter Ledger Header -->
+    <header class="bg-light-surface border-b-2 border-light-primary sticky top-0 z-20">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">construction</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-primary uppercase tracking-wide" data-design-text-token="headline-lg">
+              Volt &amp; Hammer — Rental Counter
+            </h1>
+            <p class="font-note italic text-note-serif text-light-on-surface-variant" data-design-text-token="note-serif">
+              Hardware &amp; Electricals Equipment Ledger • Fast Hourly Entry
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <nav aria-label="Primary" class="flex items-center gap-gutter-xs bg-light-surface-container-low p-1 rounded border border-light-outline-variant">
+            <a href="../rental-counter/RentalCounter.html" aria-current="page" class="px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-body text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Rental Counter</span>
+            </a>
+            <a href="../customer-directory/CustomerDirectory.html" class="px-3 py-1.5 rounded-sm text-light-primary hover:bg-light-surface-container font-body text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Customers &amp; History</span>
+            </a>
+          </nav>
+
+          <div class="flex items-center gap-gutter-sm px-3 py-1.5 bg-light-surface-container-low border border-light-outline-variant rounded">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">calendar_today</span>
+            <span id="header-date" class="font-body text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">26 Dec 2026</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm px-3 py-1.5 bg-light-surface-container border border-light-primary rounded">
+            <span class="font-body text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">Out Now</span>
+            <span id="active-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-light-primary/10 text-light-primary font-body text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">4</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Counter Workspace -->
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- SECTION 1: FAST RENTAL ENTRY & ONE-TAP TOOL PICKER -->
+      <section aria-labelledby="entry-heading" class="bg-light-surface border-2 border-light-primary rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <h2 id="entry-heading" class="font-headline text-headline-md text-light-primary uppercase tracking-wide" data-design-text-token="headline-md">
+              Quick Rental Entry
+            </h2>
+            <!-- Skewed Callout Pill -->
+            <span class="inline-flex items-center gap-1 px-3 py-0.5 border border-light-primary rounded-full -rotate-1 bg-light-surface-container font-body text-label-sm text-light-primary" data-design-text-token="label-sm">
+              1-Tap Tool Fill
+            </span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-outline absolute left-3 pointer-events-none">search</span>
+              <input id="tool-search" type="search" placeholder="Filter tools (drill, grinder...)" aria-label="Filter tools" class="min-h-[40px] w-64 pl-9 pr-3 py-1.5 bg-light-surface-container-low text-light-on-surface border border-light-outline-variant rounded font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- One-Tap Equipment Grid -->
+        <div id="tool-grid" class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- Tool tiles rendered by JS, initial SSR-ready markup below -->
+          <div role="button" tabindex="0" data-tool-id="drill-cordless" data-tool-name="DeWalt 20V Cordless Drill" data-tool-rate="6.00" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tool-tile h-full bg-light-surface-container border-2 border-light-primary rounded-md p-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container flex flex-col justify-between gap-gutter-sm relative">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-body text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">DRL-01</span>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cordless Drill</h3>
+              </div>
+              <span class="font-body text-label-lg text-light-primary tabular-nums shrink-0" data-design-text-token="label-lg">$6/hr</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">DeWalt 20V • 5 avail</span>
+              <!-- Flat Starburst Badge for Top Tool -->
+              <span class="inline-flex items-center px-2 py-0.5 bg-light-primary text-light-on-primary rounded-sm font-body text-label-sm" data-design-text-token="label-sm">FAST</span>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-tool-id="hammer-drill" data-tool-name="Bosch Rotary Hammer Machine" data-tool-rate="8.50" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tool-tile h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:border-light-primary flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-body text-label-sm text-light-outline uppercase tracking-wider" data-design-text-token="label-sm">HMR-02</span>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Hammer Machine</h3>
+              </div>
+              <span class="font-body text-label-lg text-light-primary tabular-nums shrink-0" data-design-text-token="label-lg">$8.50/hr</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Bosch 800W • 3 avail</span>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-tool-id="angle-grinder" data-tool-name="Makita 4-inch Angle Grinder" data-tool-rate="5.00" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tool-tile h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:border-light-primary flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-body text-label-sm text-light-outline uppercase tracking-wider" data-design-text-token="label-sm">GRD-04</span>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Angle Grinder</h3>
+              </div>
+              <span class="font-body text-label-lg text-light-primary tabular-nums shrink-0" data-design-text-token="label-lg">$5/hr</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Makita 4&#34; • 6 avail</span>
+              <span class="inline-flex items-center px-2 py-0.5 bg-light-secondary-container text-light-on-secondary-container rounded-sm font-body text-label-sm" data-design-text-token="label-sm">POPULAR</span>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-tool-id="demolition-breaker" data-tool-name="Hitachi Demolition Hammer" data-tool-rate="14.00" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tool-tile h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:border-light-primary flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-body text-label-sm text-light-outline uppercase tracking-wider" data-design-text-token="label-sm">BRK-01</span>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Breaker Hammer</h3>
+              </div>
+              <span class="font-body text-label-lg text-light-primary tabular-nums shrink-0" data-design-text-token="label-lg">$14/hr</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Hitachi 11kg • 2 avail</span>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-tool-id="marble-cutter" data-tool-name="Bosch Marble &amp; Tile Cutter" data-tool-rate="6.50" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tool-tile h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:border-light-primary flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-body text-label-sm text-light-outline uppercase tracking-wider" data-design-text-token="label-sm">CUT-03</span>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Marble Cutter</h3>
+              </div>
+              <span class="font-body text-label-lg text-light-primary tabular-nums shrink-0" data-design-text-token="label-lg">$6.50/hr</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Bosch 1400W • 3 avail</span>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-tool-id="welding-inverter" data-tool-name="Arc 200A Welding Inverter" data-tool-rate="12.00" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tool-tile h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:border-light-primary flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-body text-label-sm text-light-outline uppercase tracking-wider" data-design-text-token="label-sm">WLD-02</span>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Welding Machine</h3>
+              </div>
+              <span class="font-body text-label-lg text-light-primary tabular-nums shrink-0" data-design-text-token="label-lg">$12/hr</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">200A IGBT • 2 avail</span>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-tool-id="jigsaw" data-tool-name="Makita Orbital Jigsaw" data-tool-rate="5.50" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tool-tile h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:border-light-primary flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-body text-label-sm text-light-outline uppercase tracking-wider" data-design-text-token="label-sm">JIG-01</span>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Wood Jigsaw</h3>
+              </div>
+              <span class="font-body text-label-lg text-light-primary tabular-nums shrink-0" data-design-text-token="label-lg">$5.50/hr</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Makita 650W • 3 avail</span>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-tool-id="heat-gun" data-tool-name="Stanley 2000W Heat Gun" data-tool-rate="4.00" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tool-tile h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:border-light-primary flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="font-body text-label-sm text-light-outline uppercase tracking-wider" data-design-text-token="label-sm">ELC-05</span>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Heat Gun</h3>
+              </div>
+              <span class="font-body text-label-lg text-light-primary tabular-nums shrink-0" data-design-text-token="label-lg">$4/hr</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Stanley 2000W • 4 avail</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fast Entry Strip Form -->
+        <form id="rental-entry-form" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <!-- Product / Tool -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="md:col-span-3 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">Product / Tool</span>
+            <input id="input-tool" type="text" required value="DeWalt 20V Cordless Drill" placeholder="Select tile or type tool" class="min-h-[48px] px-3 py-2 bg-light-surface text-light-on-surface border border-light-outline-variant rounded font-body text-body-lg placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <!-- Date -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">Date</span>
+            <input id="input-date" type="date" required value="2026-12-26" class="min-h-[48px] px-3 py-2 bg-light-surface text-light-on-surface border border-light-outline-variant rounded font-body text-body-md tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <!-- Entry Time + Now button -->
+          <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="input-time" class="font-body text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">Entry Time</label>
+              <button id="btn-set-now" type="button" class="font-body text-label-sm text-light-primary underline hover:text-light-primary-container">
+                <span data-design-text-token="label-sm">Set Now</span>
+              </button>
+            </div>
+            <input id="input-time" type="time" required value="09:45" class="min-h-[48px] px-3 py-2 bg-light-surface text-light-on-surface border border-light-outline-variant rounded font-body text-body-md tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </div>
+
+          <!-- Price per Hour -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">Price / Hour ($)</span>
+            <input id="input-rate" type="number" step="0.50" min="0.50" required value="6.00" class="min-h-[48px] px-3 py-2 bg-light-surface text-light-on-surface border border-light-outline-variant rounded font-body text-body-lg font-semibold tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <!-- Customer (Optional) -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Customer (Opt.)</span>
+            <input id="input-customer" type="text" placeholder="Name or phone" class="min-h-[48px] px-3 py-2 bg-light-surface text-light-on-surface border border-light-outline-variant rounded font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <!-- Submit Button -->
+          <div class="md:col-span-1 flex">
+            <button id="btn-log-rental" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-3 min-h-[48px] bg-light-primary text-light-on-primary rounded font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.99]">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+              <span data-design-text-token="label-lg">Log</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SECTION 2: ACTIVE RENTALS & TODAY'S LEDGER -->
+      <section aria-labelledby="ledger-heading" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <h2 id="ledger-heading" class="font-headline text-headline-md text-light-primary uppercase tracking-wide" data-design-text-token="headline-md">
+              Active Rentals &amp; Shift Log
+            </h2>
+            <p class="font-note italic text-note-serif text-light-on-surface-variant" data-design-text-token="note-serif">
+              Click Return &amp; Bill when a tool comes back to calculate total hours
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" data-filter="active" class="ledger-filter-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-sm">
+              <span data-design-text-token="label-sm">Out Now (4)</span>
+            </button>
+            <button type="button" data-filter="all" class="ledger-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container text-light-primary border border-light-outline-variant font-body text-label-sm hover:border-light-primary">
+              <span data-design-text-token="label-sm">All Today (6)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ledger Table -->
+        <div class="w-full overflow-x-auto border border-light-outline-variant rounded-md">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="border-b-2 border-light-primary bg-light-surface-container-low">
+                  <th scope="col" class="px-4 py-3 font-body text-label-sm text-light-primary uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Product / Tool</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-body text-label-sm text-light-primary uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Customer</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-body text-label-sm text-light-primary uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Date</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-body text-label-sm text-light-primary uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Entry Time</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-body text-label-sm text-light-primary uppercase tracking-wider text-right">
+                    <span data-design-text-token="label-sm">Price / Hr</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-body text-label-sm text-light-primary uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Status</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-body text-label-sm text-light-primary uppercase tracking-wider text-right">
+                    <span data-design-text-token="label-sm">Action</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="rental-table-body" class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface font-medium">
+                    <span data-design-text-token="body-md">Bosch Rotary Hammer Machine</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">
+                    <span data-design-text-token="body-md">Karthik Builders</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-md">26 Dec 2026</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-md">08:15 AM</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-primary font-semibold tabular-nums text-right">
+                    <span data-design-text-token="body-md">$8.50 / hr</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span data-component-id="badge-status-active" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">
+                      <span data-design-text-token="label-sm">Out • 1h 30m</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <button type="button" class="return-btn px-3 py-1.5 bg-light-surface text-light-primary border border-light-primary rounded font-body text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change" data-row-id="1">
+                      <span data-design-text-token="label-sm">Return &amp; Bill</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface font-medium">
+                    <span data-design-text-token="body-md">Makita 4-inch Angle Grinder</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">
+                    <span data-design-text-token="body-md">Suresh Electricals</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-md">26 Dec 2026</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-md">08:40 AM</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-primary font-semibold tabular-nums text-right">
+                    <span data-design-text-token="body-md">$5.00 / hr</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span data-component-id="badge-status-active" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">
+                      <span data-design-text-token="label-sm">Out • 1h 05m</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <button type="button" class="return-btn px-3 py-1.5 bg-light-surface text-light-primary border border-light-primary rounded font-body text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change" data-row-id="2">
+                      <span data-design-text-token="label-sm">Return &amp; Bill</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface font-medium">
+                    <span data-design-text-token="body-md">Hitachi Demolition Hammer</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">
+                    <span data-design-text-token="body-md">Ramesh Plumbing</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-md">26 Dec 2026</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-md">07:10 AM</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-primary font-semibold tabular-nums text-right">
+                    <span data-design-text-token="body-md">$14.00 / hr</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm">
+                      <span data-design-text-token="label-sm">Out • 2h 35m</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <button type="button" class="return-btn px-3 py-1.5 bg-light-surface text-light-primary border border-light-primary rounded font-body text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change" data-row-id="3">
+                      <span data-design-text-token="label-sm">Return &amp; Bill</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface font-medium">
+                    <span data-design-text-token="body-md">DeWalt 20V Cordless Drill</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant">
+                    <span data-design-text-token="body-md">Walk-in (98450-22190)</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-md">26 Dec 2026</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="body-md">09:20 AM</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-md text-light-primary font-semibold tabular-nums text-right">
+                    <span data-design-text-token="body-md">$6.00 / hr</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span data-component-id="badge-status-active" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">
+                      <span data-design-text-token="label-sm">Out • 0h 25m</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <button type="button" class="return-btn px-3 py-1.5 bg-light-surface text-light-primary border border-light-primary rounded font-body text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change" data-row-id="4">
+                      <span data-design-text-token="label-sm">Return &amp; Bill</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Return & Bill Modal -->
+  <div id="return-modal" hidden class="fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-gutter-md">
+    <div class="bg-light-surface border-2 border-light-primary rounded-md max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+        <div>
+          <h3 class="font-headline text-headline-md text-light-primary uppercase" data-design-text-token="headline-md">Return &amp; Bill Tool</h3>
+          <p id="modal-tool-name" class="font-body text-body-md text-light-on-surface font-medium" data-design-text-token="body-md">Bosch Rotary Hammer Machine</p>
+        </div>
+        <button id="btn-close-modal" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close return dialog" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface text-light-primary border border-light-outline-variant rounded hover:bg-light-surface-container hover:border-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-md bg-light-surface-container-low p-gutter-md rounded border border-light-outline-variant">
+        <div>
+          <span class="font-body text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Entry Time</span>
+          <p id="modal-entry-time" class="font-body text-body-lg text-light-on-surface tabular-nums font-semibold" data-design-text-token="body-lg">08:15 AM</p>
+        </div>
+        <div>
+          <span class="font-body text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Rate / Hour</span>
+          <p id="modal-rate" class="font-body text-body-lg text-light-primary tabular-nums font-semibold" data-design-text-token="body-lg">$8.50 / hr</p>
+        </div>
+        <div>
+          <span class="font-body text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Hours Billed</span>
+          <input id="modal-hours" type="number" step="0.5" min="0.5" value="1.5" class="mt-1 w-24 min-h-10 px-2 py-1 bg-light-surface border border-light-outline-variant rounded font-body text-body-md tabular-nums">
+        </div>
+        <div>
+          <span class="font-body text-label-sm text-light-primary uppercase" data-design-text-token="label-sm">Total Due</span>
+          <p id="modal-total" class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">$12.75</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button id="btn-cancel-return" type="button" class="px-4 py-2.5 bg-light-surface text-light-primary border border-light-outline-variant rounded font-body text-label-lg hover:border-light-primary">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button id="btn-confirm-return" type="button" class="px-5 py-2.5 bg-light-primary text-light-on-primary rounded font-body text-label-lg hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">Mark Returned</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const rentals = [
+        { id: 1, tool: 'Bosch Rotary Hammer Machine', customer: 'Karthik Builders', date: '2026-12-26', time: '08:15', rate: 8.50, status: 'active', duration: '1h 30m', hours: 1.5 },
+        { id: 2, tool: 'Makita 4-inch Angle Grinder', customer: 'Suresh Electricals', date: '2026-12-26', time: '08:40', rate: 5.00, status: 'active', duration: '1h 05m', hours: 1.5 },
+        { id: 3, tool: 'Hitachi Demolition Hammer', customer: 'Ramesh Plumbing', date: '2026-12-26', time: '07:10', rate: 14.00, status: 'warning', duration: '2h 35m', hours: 2.5 },
+        { id: 4, tool: 'DeWalt 20V Cordless Drill', customer: 'Walk-in (98450-22190)', date: '2026-12-26', time: '09:20', rate: 6.00, status: 'active', duration: '0h 25m', hours: 1.0 },
+        { id: 5, tool: 'Bosch Marble & Tile Cutter', customer: 'Apex Interiors', date: '2026-12-26', time: '06:30', rate: 6.50, status: 'returned', duration: '2h 00m', hours: 2.0 },
+        { id: 6, tool: 'Stanley 2000W Heat Gun', customer: 'Walk-in', date: '2026-12-26', time: '07:00', rate: 4.00, status: 'returned', duration: '1h 00m', hours: 1.0 }
+      ];
+
+      let currentFilter = 'active';
+      let activeReturnId = null;
+
+      const toolTiles = document.querySelectorAll('.tool-tile');
+      const inputTool = document.getElementById('input-tool');
+      const inputRate = document.getElementById('input-rate');
+      const inputDate = document.getElementById('input-date');
+      const inputTime = document.getElementById('input-time');
+      const inputCustomer = document.getElementById('input-customer');
+      const toolSearch = document.getElementById('tool-search');
+      const rentalForm = document.getElementById('rental-entry-form');
+      const tableBody = document.getElementById('rental-table-body');
+      const activeCountBadge = document.getElementById('active-count-badge');
+      const filterBtns = document.querySelectorAll('.ledger-filter-btn');
+
+      const returnModal = document.getElementById('return-modal');
+      const modalToolName = document.getElementById('modal-tool-name');
+      const modalEntryTime = document.getElementById('modal-entry-time');
+      const modalRate = document.getElementById('modal-rate');
+      const modalHours = document.getElementById('modal-hours');
+      const modalTotal = document.getElementById('modal-total');
+
+      function formatDisplayDate(iso) {
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return `${parts[2]} ${months[parseInt(parts[1], 10) - 1] || parts[1]} ${parts[0]}`;
+      }
+
+      function formatDisplayTime(hhmm) {
+        const [hStr, mStr] = hhmm.split(':');
+        let h = parseInt(hStr, 10);
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${String(h).padStart(2, '0')}:${mStr} ${ampm}`;
+      }
+
+      function selectTile(tile) {
+        toolTiles.forEach(t => {
+          t.classList.remove('bg-light-surface-container', 'border-2', 'border-light-primary');
+          t.classList.add('bg-light-surface', 'border', 'border-light-outline-variant');
+        });
+        tile.classList.remove('bg-light-surface', 'border', 'border-light-outline-variant');
+        tile.classList.add('bg-light-surface-container', 'border-2', 'border-light-primary');
+        inputTool.value = tile.dataset.toolName || '';
+        inputRate.value = tile.dataset.toolRate || '';
+      }
+
+      toolTiles.forEach(tile => {
+        tile.addEventListener('click', () => selectTile(tile));
+        tile.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectTile(tile);
+          }
+        });
+      });
+
+      toolSearch.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        toolTiles.forEach(tile => {
+          const text = tile.textContent.toLowerCase();
+          tile.hidden = q !== '' && !text.includes(q);
+        });
+      });
+
+      document.getElementById('btn-set-now').addEventListener('click', () => {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        inputTime.value = `${hh}:${mm}`;
+      });
+
+      function renderTable() {
+        const activeCount = rentals.filter(r => r.status !== 'returned').length;
+        activeCountBadge.querySelector('span').textContent = String(activeCount);
+        filterBtns[0].querySelector('span').textContent = `Out Now (${activeCount})`;
+        filterBtns[1].querySelector('span').textContent = `All Today (${rentals.length})`;
+
+        const visible = currentFilter === 'active'
+          ? rentals.filter(r => r.status !== 'returned')
+          : rentals;
+
+        tableBody.innerHTML = visible.map(r => {
+          let badgeHtml = '';
+          if (r.status === 'returned') {
+            badgeHtml = `<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-body text-label-sm"><span data-design-text-token="label-sm">Returned • $${(r.rate * r.hours).toFixed(2)}</span></span>`;
+          } else if (r.status === 'warning') {
+            badgeHtml = `<span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm"><span data-design-text-token="label-sm">Out • ${r.duration}</span></span>`;
+          } else {
+            badgeHtml = `<span data-component-id="badge-status-active" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm"><span data-design-text-token="label-sm">Out • ${r.duration}</span></span>`;
+          }
+
+          const actionHtml = r.status === 'returned'
+            ? `<span class="font-note italic text-note-serif text-light-on-surface-variant" data-design-text-token="note-serif">Paid</span>`
+            : `<button type="button" class="return-btn px-3 py-1.5 bg-light-surface text-light-primary border border-light-primary rounded font-body text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change" data-row-id="${r.id}"><span data-design-text-token="label-sm">Return &amp; Bill</span></button>`;
+
+          return `
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-4 py-3 font-body text-body-md text-light-on-surface font-medium"><span data-design-text-token="body-md">${r.tool}</span></td>
+              <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">${r.customer}</span></td>
+              <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">${formatDisplayDate(r.date)}</span></td>
+              <td class="px-4 py-3 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">${formatDisplayTime(r.time)}</span></td>
+              <td class="px-4 py-3 font-body text-body-md text-light-primary font-semibold tabular-nums text-right"><span data-design-text-token="body-md">$${r.rate.toFixed(2)} / hr</span></td>
+              <td class="px-4 py-3">${badgeHtml}</td>
+              <td class="px-4 py-3 text-right">${actionHtml}</td>
+            </tr>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.return-btn').forEach(btn => {
+          btn.addEventListener('click', () => openReturnModal(parseInt(btn.dataset.rowId, 10)));
+        });
+      }
+
+      rentalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newEntry = {
+          id: Date.now(),
+          tool: inputTool.value.trim() || 'Power Tool',
+          customer: inputCustomer.value.trim() || 'Walk-in',
+          date: inputDate.value || '2026-12-26',
+          time: inputTime.value || '09:45',
+          rate: parseFloat(inputRate.value) || 5.00,
+          status: 'active',
+          duration: 'Just logged',
+          hours: 1.0
+        };
+        rentals.unshift(newEntry);
+        inputCustomer.value = '';
+        renderTable();
+      });
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('bg-light-surface-container', 'text-light-primary', 'border', 'border-light-outline-variant');
+          });
+          btn.classList.remove('bg-light-surface-container', 'text-light-primary', 'border', 'border-light-outline-variant');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          renderTable();
+        });
+      });
+
+      function openReturnModal(id) {
+        const item = rentals.find(r => r.id === id);
+        if (!item) return;
+        activeReturnId = id;
+        modalToolName.textContent = item.tool;
+        modalEntryTime.textContent = formatDisplayTime(item.time);
+        modalRate.textContent = `$${item.rate.toFixed(2)} / hr`;
+        modalHours.value = String(item.hours);
+        modalTotal.textContent = `$${(item.rate * item.hours).toFixed(2)}`;
+        returnModal.hidden = false;
+      }
+
+      modalHours.addEventListener('input', () => {
+        const item = rentals.find(r => r.id === activeReturnId);
+        if (!item) return;
+        const hrs = parseFloat(modalHours.value) || 0;
+        modalTotal.textContent = `$${(item.rate * hrs).toFixed(2)}`;
+      });
+
+      function closeReturnModal() {
+        returnModal.hidden = true;
+        activeReturnId = null;
+      }
+
+      document.getElementById('btn-close-modal').addEventListener('click', closeReturnModal);
+      document.getElementById('btn-cancel-return').addEventListener('click', closeReturnModal);
+      document.getElementById('btn-confirm-return').addEventListener('click', () => {
+        const item = rentals.find(r => r.id === activeReturnId);
+        if (item) {
+          item.status = 'returned';
+          item.hours = parseFloat(modalHours.value) || 1.0;
+        }
+        closeReturnModal();
+        renderTable();
+      });
+
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>

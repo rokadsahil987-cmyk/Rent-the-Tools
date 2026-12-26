@@ -1,0 +1,6 @@
+{
+  "name": "Volt & Hammer — Rental Counter",
+  "description": "Fast hourly tool rental counter, active checkout ledger, billing calculator, and customer rental history directory for hardware and electrical shops.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
